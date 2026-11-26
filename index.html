@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <style>
+    body {
+      max-width: 480px;
+      margin: 60px auto;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      color: #26332b;
+      background: #f2f6f2;
+    }
+    h1 { text-align: center; }
+    .todo {
+      padding: 24px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px #00000012;
+    }
+    .entry { display: flex; gap: 8px; }
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      padding: 11px;
+      border: 1px solid #ccd6ce;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      padding: 0 16px;
+      border: 0;
+      border-radius: 6px;
+      color: white;
+      background: #378253;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover { background: #28653e; }
+    ul { padding: 0; list-style: none; }
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 4px;
+      border-bottom: 1px solid #e7ece8;
+      overflow-wrap: anywhere;
+    }
+    li input { accent-color: #378253; }
+    li.done span { color: #89938c; text-decoration: line-through; }
+    li span { flex: 1; }
+    .remove {
+      padding: 6px 10px;
+      color: #a33c32;
+      background: #fff0ee;
+      font-size: 13px;
+    }
+    .remove:hover { color: white; background: #a33c32; }
+  </style>
+</head>
+<body>
+  <main class="todo">
+    <h1>My To-Do List</h1>
+    <form class="entry" id="task-form">
+      <input type="text" id="task" placeholder="Enter a task" aria-label="Enter a task">
+      <button type="submit">Add</button>
+    </form>
+    <ul id="list"></ul>
+  </main>
+
+  <script>
+    document.getElementById('task-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const input = document.getElementById('task');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const item = document.createElement('li');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.addEventListener('change', function () {
+        item.classList.toggle('done', checkbox.checked);
+      });
+      const label = document.createElement('span');
+      label.textContent = text;
+      const removeButton = document.createElement('button');
+      removeButton.type = 'button';
+      removeButton.className = 'remove';
+      removeButton.textContent = 'Remove';
+      removeButton.addEventListener('click', function () { item.remove(); });
+      item.append(checkbox, label, removeButton);
+      document.getElementById('list').appendChild(item);
+      input.value = '';
+      input.focus();
+    });
+  </script>
+</body>
+</html>
